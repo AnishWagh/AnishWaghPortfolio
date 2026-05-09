@@ -1,15 +1,37 @@
-/* ── Hero Layout — RESTORED 2026 ──────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   HERO SECTION — Polished 2026
+   Split-screen: visionary messaging left, portrait right.
+   Circuit-trace canvas for technical ambiance.
+   Parallax is IMAGE-ONLY — text and nav stay rock-solid.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Hero Base Layout ─────────────────────────────────── */
 #hero {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg, #0a0a08);
+  /* Clean solid black — no gradient tints or color bleeds */
+  background: var(--color-bg);
   position: relative;
   overflow: hidden;
-  padding: 80px var(--container-pad);
+  padding: 100px var(--container-pad) 0;
+  border-top: none;
 }
 
+/* Circuit-trace canvas — sits behind all content */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ── Main Two-Column Container ────────────────────────── */
 .hero-container {
   display: flex;
   align-items: center;
@@ -17,197 +39,529 @@
   width: 100%;
   max-width: var(--container-max);
   gap: 5%;
+  position: relative;
+  z-index: 2;
 }
 
-/* ── Left Side: Text ──────────────────────────────────── */
+/* ── Left Side: Text Content ──────────────────────────── */
+/* Text side is NEVER transformed by parallax — stays stable */
 .hero-content {
-  flex: 0 0 50%;
+  flex: 0 0 55%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   z-index: 2;
-  transition: transform 0.5s ease; /* For counter-parallax */
 }
 
+/* Status badge */
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--cyan);
-  padding: 6px 14px;
-  border-radius: 20px;
+  border: 1px solid var(--color-cyan);
+  padding: 6px 16px;
   margin-bottom: 2rem;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--cyan);
-  letter-spacing: 2px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: var(--color-cyan);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  background: transparent;
-  box-shadow: 0 0 10px rgba(0, 212, 212, 0.2);
+  background: rgba(0, 206, 209, 0.05);
+  box-shadow: 0 0 20px rgba(0, 206, 209, 0.08);
+  animation: heroFadeIn 0.6s ease both 0.2s;
 }
 
 .badge-dot {
   width: 8px;
   height: 8px;
-  background: var(--cyan);
+  background: var(--color-cyan);
   border-radius: 50%;
-  animation: pulse-dot 1.5s ease-in-out infinite;
+  animation: pulseDot 1.5s ease-in-out infinite;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 206, 209, 0.4); }
+  50% { opacity: 0.6; transform: scale(0.85); box-shadow: 0 0 0 6px rgba(0, 206, 209, 0); }
 }
 
+/* Name — massive display type */
 .hero-name {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(4rem, 8vw, 7rem);
-  color: var(--olive);
-  line-height: 0.9;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  color: var(--color-lime);
+  line-height: 0.92;
   margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+  animation: heroFadeUp 0.8s ease both 0.4s;
 }
 
-.hero-role {
-  font-family: 'Space Mono', monospace;
-  font-size: 1.1rem;
-  color: var(--cyan);
+.hero-name-first,
+.hero-name-last {
+  display: inline;
+}
+
+/* Role — static prefix + rotating dynamic part */
+.hero-role-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.75rem;
+  min-height: 1.6em;
+  animation: heroFadeUp 0.6s ease both 0.7s;
+}
+
+.hero-role-static {
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 1.5rem;
+  letter-spacing: 0.12em;
   font-weight: 700;
+  white-space: nowrap;
 }
 
+.hero-role-dynamic {
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  color: var(--color-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  white-space: nowrap;
+  position: relative;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-role-dynamic.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Tagline — visionary, passion-driven */
 .hero-tagline {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.95rem;
-  color: var(--text, #e8e8e0);
-  line-height: 1.6;
-  max-width: 500px;
-  margin-bottom: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  color: var(--color-white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+  max-width: 600px;
+  animation: heroFadeIn 0.8s ease both 1.0s;
 }
 
+/* Bio — personal narrative */
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 2.25rem;
+  animation: heroFadeIn 0.6s ease both 1.2s;
+}
+
+/* CTA Buttons — animation timing adjusted since domain tags removed */
 .hero-cta {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  align-items: center;
+  animation: heroFadeUp 0.6s ease both 1.4s;
 }
 
 .hero-cta .btn-primary {
-  border: 2px solid var(--olive);
-  color: var(--olive);
+  border: 2px solid var(--color-lime);
+  color: var(--color-lime);
   padding: 12px 28px;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
   text-decoration: none;
-  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 4px 4px 0px 0px var(--color-cyan);
+  background: transparent;
 }
 
 .hero-cta .btn-primary:hover {
-  background: var(--olive);
-  color: var(--bg);
-  transform: none;
+  background: var(--color-lime);
+  color: var(--color-black);
+  box-shadow: 6px 6px 0px 0px var(--color-cyan);
+  transform: translate(-2px, -2px);
 }
 
 .hero-cta .btn-ghost {
-  border: 2px solid var(--cyan);
-  color: var(--cyan);
+  border: 2px solid var(--color-teal);
+  color: var(--color-white);
   padding: 12px 28px;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
   text-decoration: none;
-  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 4px 4px 0px 0px var(--color-teal);
+  background: transparent;
 }
 
 .hero-cta .btn-ghost:hover {
-  background: var(--cyan);
-  color: var(--bg);
-  transform: none;
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: 6px 6px 0px 0px var(--color-cyan);
+  transform: translate(-2px, -2px);
 }
 
-/* ── Right Side: Photo ───────────────────────────────── */
-.hero-photo-wrapper {
+/* ── Right Side: Photo ────────────────────────────────── */
+/* Visual wrapper clips 10% off the right edge of the scaled-up
+   portrait, tightening composition without breaking the frame.
+   overflow:hidden creates the crop boundary. */
+.hero-visual {
   flex: 0 0 45%;
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  z-index: 1;
-  transform-style: preserve-3d;
+  z-index: 2;
+  overflow: hidden;
+  animation: photoReveal 1s ease both 0.5s;
 }
 
+/* Frame is intentionally 110% of its container width.
+   The extra 10% extends past the right edge of .hero-visual
+   and gets clipped — producing a precise right-side crop
+   while preserving the frame on left, top, and bottom. */
+.hero-photo-frame {
+  position: relative;
+  width: 110%;
+  max-width: 580px;
+  flex-shrink: 0;
+  /* 3D transform context — parallax applies here only */
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Photo container — adapts to image's natural aspect ratio.
+   object-fit: contain ensures the full portrait is shown
+   without cropping any side. */
 .hero-photo-container {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4/5;
-  border: 2px solid var(--cyan);
-  background: transparent;
+  border: 2px solid var(--color-cyan);
   overflow: hidden;
+  box-shadow: 8px 8px 0px 0px var(--color-lime);
+  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+  /* Let image define the height — no forced aspect-ratio */
 }
 
+/* Blueprint corner markers — consistent with card design */
+.hero-photo-container::before,
+.hero-photo-container::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-lime);
+  border-style: solid;
+  z-index: 4;
+  opacity: 0.6;
+  transition: opacity var(--transition-smooth);
+}
+
+.hero-photo-container::before {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.hero-photo-container::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+.hero-photo-container:hover::before,
+.hero-photo-container:hover::after {
+  opacity: 1;
+}
+
+.hero-photo-container:hover {
+  border-color: var(--color-lime);
+  box-shadow: 10px 10px 0px 0px var(--color-cyan);
+}
+
+/* Image display — show full image without cropping.
+   object-fit: contain preserves the full portrait;
+   background matches the site bg so no letterbox flash. */
 .hero-photo {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  object-fit: contain;
+  background: var(--color-bg);
 }
 
-/* Glare for 3D effect */
+/* Glare overlay — interactive depth on hover */
 .photo-glare {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.12), transparent 70%);
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.1), transparent 70%);
   pointer-events: none;
   opacity: 0;
   z-index: 5;
   transition: opacity 0.3s ease;
 }
 
-.hero-photo-wrapper:hover .photo-glare {
+.hero-photo-container:hover .photo-glare {
   opacity: 1;
 }
 
-/* ── Backdrop ─────────────────────────────────────────── */
+/* ── Distinction Strip ────────────────────────────────── */
+.hero-distinctions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-top: 3.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 2;
+  animation: heroFadeUp 0.8s ease both 1.8s;
+}
+
+.distinction {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 1.5rem;
+}
+
+.distinction-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  color: var(--color-cyan);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.distinction-value {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.distinction-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ── Scroll Indicator ─────────────────────────────────── */
+.hero-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 2;
+  animation: heroFadeIn 0.6s ease both 2.2s;
+}
+
+.scroll-text {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--color-cyan), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ── Backdrop Watermark ───────────────────────────────── */
 .hero-backdrop {
   position: absolute;
-  bottom: 5vh;
+  bottom: 8vh;
   right: -5vw;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(10rem, 25vw, 25rem);
+  font-family: var(--font-display);
+  font-size: clamp(10rem, 22vw, 22rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(143, 168, 34, 0.08);
+  -webkit-text-stroke: 1px rgba(164, 214, 94, 0.05);
   pointer-events: none;
   user-select: none;
   z-index: 0;
   white-space: nowrap;
 }
 
-/* ── Mobile ─────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   ENTRANCE KEYFRAMES
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes photoReveal {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%      { opacity: 0.8; transform: translateY(6px); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE — Tablet (≤ 1024px)
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-content { flex: 0 0 50%; }
+  .hero-visual  { flex: 0 0 45%; }
+  .hero-photo-frame { max-width: 440px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE — Mobile (≤ 768px)
+   ══════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
   #hero {
-    height: auto;
-    padding-top: 120px;
+    padding: 110px var(--container-pad) 40px;
+    min-height: auto;
   }
+
   .hero-container {
     flex-direction: column;
     text-align: center;
-    gap: 3rem;
+    gap: 2.5rem;
   }
+
   .hero-content {
     flex: 0 0 100%;
     align-items: center;
+    order: 2;
   }
-  .hero-photo-wrapper {
+
+  .hero-visual {
     flex: 0 0 100%;
-    width: 80%;
-    max-width: 320px;
+    order: 1;
+    width: 100%;
+    overflow: visible;
+    justify-content: center;
   }
+
+  .hero-photo-frame {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 14vw, 5rem);
+  }
+
   .hero-tagline {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
     max-width: 100%;
+  }
+
+  .hero-sub {
+    max-width: 100%;
+  }
+
+  .hero-role-wrapper {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero-cta .btn-primary,
+  .hero-cta .btn-ghost {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-distinctions {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    margin-top: 2.5rem;
+  }
+
+  .distinction-divider {
+    width: 60px;
+    height: 1px;
+  }
+
+  .distinction {
+    padding: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE — Small Mobile (≤ 480px)
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hero-photo-frame { max-width: 240px; }
+
+  .hero-name {
+    font-size: clamp(3rem, 16vw, 4rem);
+  }
+
+  .hero-badge {
+    font-size: 0.58rem;
+    padding: 5px 12px;
+  }
+}
+
+/* ── Prefers Reduced Motion ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-name,
+  .hero-role-wrapper,
+  .hero-tagline,
+  .hero-sub,
+  .hero-cta,
+  .hero-visual,
+  .hero-distinctions,
+  .hero-scroll-indicator {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .badge-dot {
+    animation: none !important;
+  }
+
+  .scroll-line {
+    animation: none !important;
   }
 }

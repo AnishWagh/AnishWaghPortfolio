@@ -404,36 +404,66 @@
 
   <main>
     <section id="hero">
+
       <div class="hero-container">
-        <!-- Left: Text content -->
+        <!-- Left: Core messaging -->
         <div class="hero-content">
           <div class="hero-badge">
             <span class="badge-dot"></span>
-            <span class="badge-text">Available for Work · 2026</span>
+            <span class="badge-text">Open to Work · 2026</span>
           </div>
 
-          <h1 class="hero-name">ANISH WAGH</h1>
-          <p class="hero-role">Senior Software Engineer</p>
+          <h1 class="hero-name">
+            <span class="hero-name-first">ANISH</span>
+            <span class="hero-name-last">WAGH</span>
+          </h1>
+
+          <!-- Role rotation — cycles through core identity domains -->
+          <div class="hero-role-wrapper">
+            <span class="hero-role-static">Senior Software Engineer ·</span>
+            <span class="hero-role-dynamic" id="hero-role-dynamic">Embedded Systems</span>
+          </div>
+
+          <!-- Tagline: visionary, passion-driven positioning statement -->
           <p class="hero-tagline">
-            Systems thinker. Software builder. Zero compromises.<br>
-            Engineering the full stack. Silicon to software.
+            Designing the nervous systems<br>of the next generation of machines.
           </p>
 
+          <!-- Bio: single impactful one-liner -->
+          <p class="hero-sub">
+            Engineering the core intelligence of next-generation machines.
+          </p>
+
+          <!-- CTAs: explore portfolio + direct PDF download -->
           <div class="hero-cta">
-            <a href="#projects" class="btn-primary">See My Work</a>
+            <a href="#projects" class="btn-primary" id="hero-cta-explore">Explore My Work</a>
+            <a href="/assets/Anish_Wagh_CV.pdf" download="Anish_Wagh_CV.pdf" class="btn-ghost" id="hero-cta-cv">Download CV</a>
           </div>
         </div>
 
-        <!-- Right: Hero photo -->
-        <div class="hero-photo-wrapper">
-          <div class="hero-photo-container">
-            <img src="assets/images/hero-photo.png" alt="Anish Wagh" class="hero-photo" onerror="this.src='assets/images/projects/placeholder.jpg'">
-            <div class="photo-glare"></div>
+        <!-- Right: Portrait photo — no floating badge -->
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <div class="hero-photo-container">
+              <img src="assets/images/hero-photo.png"
+                   alt="Anish Wagh — Senior Software Engineer"
+                   class="hero-photo"
+                   onerror="this.src='assets/images/projects/placeholder.jpg'">
+              <div class="photo-glare"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Backdrop text -->
+
+
+      <!-- Scroll indicator -->
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <span class="scroll-text">Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+
+      <!-- Backdrop watermark -->
       <div class="hero-backdrop" aria-hidden="true">ANISH WAGH</div>
     </section>
 
@@ -886,6 +916,7 @@
 
   <script src="assets/js/cursor.js"></script>
   <script src="assets/js/nav.js"></script>
+  <script src="assets/js/hero.js"></script>
   <script src="assets/js/about-typing.js"></script>
   <script src="assets/js/contact.js"></script>
   <script src="assets/js/animations.js"></script>
