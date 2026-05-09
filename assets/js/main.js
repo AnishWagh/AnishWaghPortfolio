@@ -38,6 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize 3D Tilt Effect
   initTiltEffect();
+
+  // Initialize Scroll-driven Tilt for About terminal
+  initScrollTilt();
 });
 
 /**
@@ -83,4 +86,41 @@ function initTiltEffect() {
       }, 400);
     });
   });
+}
+
+/**
+ * Scroll-driven Tilt for .scroll-tilt elements
+ * Applies a subtle rotateX (±4°) based on the element's vertical
+ * position relative to the viewport center, creating a parallax-depth feel.
+ */
+function initScrollTilt() {
+  const elements = document.querySelectorAll('.scroll-tilt');
+  if (!elements.length) return;
+
+  let ticking = false;
+
+  function updateTilt() {
+    elements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      // 0 when element center is at viewport center, ±1 at edges
+      const center = rect.top + rect.height / 2;
+      const ratio = (center - viewH / 2) / (viewH / 2);
+      // Clamp to [-1, 1] and map to ±4 degrees
+      const clamped = Math.max(-1, Math.min(1, ratio));
+      const tiltX = clamped * 4;
+      el.style.transform = `rotateX(${tiltX}deg)`;
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateTilt);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Run once on load to set initial state
+  updateTilt();
 }

@@ -4,103 +4,256 @@
   padding: var(--space-xl) var(--container-pad);
 }
 
-.skills-grid {
+/* ── Two-Column Layout ───────────────────────────────── */
+.skills-layout {
   display: grid;
-  gap: 24px; /* Change 2: gap 24px */
-  grid-template-columns: repeat(2, 1fr); /* Change 2: 2x2 grid */
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
   margin-top: 40px;
+  align-items: start;
 }
 
-/* ── Skill Category Card ──────────────────────────────── */
-.skill-category-card {
-  background: var(--color-bg);
-  border: 2px solid var(--color-teal);
-  opacity: 1;
-  padding: var(--space-md);
-  position: relative;
-  transition:
-    border-color var(--transition-smooth),
-    box-shadow var(--transition-smooth),
-    transform var(--transition-smooth);
-  align-self: stretch; /* Change 2: equal height */
-  height: 100%; /* Change 2: equal height */
-}
-
-.skill-category-card:hover {
-  border-color: var(--color-cyan);
-  box-shadow: var(--shadow-cyan-md);
-  transform: translate(-4px, -4px);
-}
-
-/* Accent card: the Mechatronics card gets lime border */
-.skill-category-card--accent {
-  border-color: var(--color-lime);
-}
-
-.skill-category-card--accent:hover {
-  border-color: var(--color-lime);
-  box-shadow: var(--shadow-lime-md);
-}
-
-/* ── Card Header ──────────────────────────────────────── */
-.skill-category-header {
-  align-items: center;
-  border-bottom: 1px solid var(--color-border);
+/* ── LEFT: Narrative ─────────────────────────────────── */
+.skills-narrative {
   display: flex;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
-  padding-bottom: var(--space-sm);
+  flex-direction: column;
+  gap: 36px;
 }
 
-.skill-category-icon {
+.narrative-intro {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.85;
+  border-left: 2px solid var(--color-teal);
+  padding-left: 20px;
+}
+
+/* ── Narrative Block ─────────────────────────────────── */
+.narrative-block {
+  position: relative;
+}
+
+.narrative-block-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.narrative-block-icon {
+  font-size: 1rem;
+  color: var(--color-cyan);
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+.narrative-block-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
   color: var(--color-lime);
-  font-size: 1.4rem;
+  letter-spacing: 0.06em;
   line-height: 1;
 }
 
-.skill-category-title {
-  color: var(--color-lime);
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  letter-spacing: 0.06em;
+/* ── Interest Tags (pill-style for scanning) ─────────── */
+.interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* ── Skill List ───────────────────────────────────────── */
-.skill-list {
+.interest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+  transition:
+    border-color var(--transition-smooth),
+    color var(--transition-smooth),
+    background var(--transition-smooth);
+}
+
+.interest-pill:hover {
+  border-color: var(--color-teal);
+  color: var(--color-white);
+  background: rgba(0, 206, 209, 0.06);
+}
+
+.interest-pill-icon {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* ── Goal Statement ──────────────────────────────────── */
+.narrative-goal {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  padding-left: 30px;
+  position: relative;
+}
+
+.narrative-goal::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-lime);
+  font-size: 1rem;
+}
+
+/* ── Philosophy List ─────────────────────────────────── */
+.philosophy-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 14px;
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.skill-item {
-  align-items: center;
+.philosophy-item {
   display: flex;
+  gap: 14px;
+  align-items: flex-start;
   font-family: var(--font-body);
-  font-size: 0.875rem;
-  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
 }
 
-.skill-name {
+.philosophy-marker {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  background: var(--color-cyan);
+  /* Square marker for the brutalist aesthetic */
+}
+
+.philosophy-label {
   color: var(--color-white);
+  font-weight: 700;
 }
 
-/* ── Proficiency Badges ───────────────────────────────── */
-.skill-level {
-  border: 1px solid currentColor;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  padding: 2px 8px;
+/* ── RIGHT: Radar Chart ──────────────────────────────── */
+.skills-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: sticky;
+  top: 120px;
+}
+
+.radar-chart-container {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  position: relative;
+}
+
+.radar-chart-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Chart Legend ─────────────────────────────────────── */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.skill-level--expert     { border-color: var(--color-lime); color: var(--color-lime); }
-.skill-level--proficient { border-color: var(--color-cyan); color: var(--color-cyan); }
-.skill-level--learning   { border-color: var(--color-teal); color: var(--color-teal); }
+.legend-swatch {
+  width: 12px;
+  height: 3px;
+  flex-shrink: 0;
+}
 
-/* ── Mobile ───────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .skills-grid {
+.legend-swatch--fill {
+  background: var(--color-lime);
+}
+
+.legend-swatch--grid {
+  background: var(--color-border);
+}
+
+/* ── Chart Tooltip ───────────────────────────────────── */
+.radar-tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.92);
+  border: 1px solid var(--color-teal);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-white);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+.radar-tooltip.is-visible {
+  opacity: 1;
+}
+
+.radar-tooltip-name {
+  color: var(--color-cyan);
+  font-weight: 700;
+}
+
+.radar-tooltip-value {
+  color: var(--color-lime);
+  margin-left: 6px;
+}
+
+/* ── Mobile ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .skills-layout {
     grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .skills-chart-wrapper {
+    position: static;
+  }
+
+  .radar-chart-container {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .narrative-intro {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .radar-chart-container {
+    max-width: 280px;
   }
 }

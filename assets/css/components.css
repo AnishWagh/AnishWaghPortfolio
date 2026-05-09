@@ -352,7 +352,9 @@ section:nth-of-type(even) {
   margin-bottom: 40px;
   padding-right: 20px;
   position: relative;
-  text-shadow: 4px 4px 0px var(--color-cyan);
+  text-shadow:
+    2px 2px 0 rgba(0, 255, 255, 0.5),
+    2px 2px 0 rgba(0, 255, 255, 0.25);
   /* Change 1: Always visible */
   opacity: 1 !important;
   transform: none !important;

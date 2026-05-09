@@ -487,9 +487,9 @@
                 <!-- CHANGE 2: Keyword highlights in terminal text -->
                 <div class="terminal-body">
                   <div class="terminal-loader">Last login: Wed Mar 04 08:00:00 on ttys001</div>
-                  <p class="typing-text">I'm based in <span class="hl">Pune, India</span> — an engineer with a <span class="hl">B.Tech. in Mechatronics and Automation Engineering</span> from MIT ADT University. My foundation is built on the complex interplay between <span class="hl">hardware, software, and user experience</span>, shaped through early work on <span class="hl">autonomous drones</span>, cleaning robots, and robotic kinematics.</p>
-                  <p class="typing-text">I specialize in building robust software for <span class="hl">next-generation connected appliances</span> — from scalable <span class="hl">Business Logic Layers (BLL)</span> to intuitive <span class="hl">Android-based HMIs</span>. I enforce <span class="hl">90%+ unit test coverage</span> across core architectural components through rigorous pre-release testing and UI automation.</p>
-                  <p class="typing-text">My goals center on architecting <span class="hl">unbreakable, highly scalable systems</span> while growing into senior leadership roles. I'm driven by <span class="hl">proactive problem-solving</span>, de-risking critical paths, and accelerating product velocity — ultimately to <span class="hl">mentor engineering teams</span> and deliver seamless systems that move fast and never break.</p>
+                  <p class="typing-text">I'm based in <span class="hl">Pune, India</span> — an engineer with a <span class="hl">B.Tech. in Mechatronics and Automation Engineering</span> from MIT ADT University. My foundation is built on the complex interplay between <span class="hl">hardware, software, and user experience</span>, shaped through early work on <span class="hl">autonomous drones (UAV)</span>, <span class="hl">cleaning robots (UGV)</span>, <span class="hl">ROS</span> and Robotics.</p>
+                  <p class="typing-text">At <span class="hl">Whirlpool</span>, I specialize in building <span class="hl">production-grade software</span> for next-generation connected appliances — from intuitive <span class="hl">Android-based HMIs</span> to scalable <span class="hl">Business Logic Layers</span>, with hands-on ownership of <span class="hl">tech stack evaluation and architecture decisions</span>. My mechatronics background keeps me close to the hardware: I've designed <span class="hl">bench test setups</span> and worked directly with <span class="hl">Speedgoat and ETAS NI systems</span> to validate software behavior against real hardware before it ever reaches production.</p>
+                  <p class="typing-text">My goals center on architecting <span class="hl">unbreakable, highly scalable systems</span> while growing into senior leadership roles. I bring a keen interest in <span class="hl">AI</span> to everything I do. I'm driven by <span class="hl">proactive problem-solving</span>, de-risking critical paths, accelerating velocity, <span class="hl">mentor engineering teams</span> and deliver seamless systems that move fast and never break.</p>
                 </div>
               </div>
             </div>
@@ -613,115 +613,67 @@
 
     <section id="skills">
       <div class="section-container">
-        <!-- Change 1: Headings always visible -->
-        <span class="section-label">What I Work With</span>
-        <h2 class="section-title">SKILLS &amp; STACK</h2>
+        <!-- Section Headings -->
+        <span class="section-label text-label">What I Work With</span>
+        <h2 class="section-title text-h2">SKILLS &amp; STACK</h2>
 
-        <!-- Change 2: 2x2 balanced grid -->
-        <div class="skills-grid">
-          <!-- Category 1: Languages & OS -->
-          <div class="skill-category-card animate-on-scroll">
-            <div class="skill-category-header">
-              <span class="skill-category-icon">{ }</span>
-              <h3 class="skill-category-title">Core Tech</h3>
+        <div class="skills-layout">
+          <!-- LEFT: Narrative -->
+          <div class="skills-narrative animate-on-scroll">
+            <p class="narrative-intro">
+              I engineer the critical intelligence where complex software meets physical hardware. My expertise lies in architecting robust, production-grade systems—from embedded firmware to autonomous robotics and connected ecosystems.
+            </p>
+
+            <div class="narrative-block">
+              <div class="narrative-block-header">
+                <span class="narrative-block-icon">❖</span>
+                <h3 class="narrative-block-title">DOMAIN EXPERTISE</h3>
+              </div>
+              <div class="interests-grid">
+                <span class="interest-pill">Embedded Systems & Zephyr OS</span>
+                <span class="interest-pill">Autonomous Robotics (ROS)</span>
+                <span class="interest-pill">Android AOSP & HMI</span>
+                <span class="interest-pill">Hardware-in-the-Loop Validation</span>
+              </div>
             </div>
-            <ul class="skill-list">
-              <li class="skill-item">
-                <span class="skill-name">C / C++</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Java / Kotlin</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Zephyr OS</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Android AOSP</span>
-                <span class="skill-level skill-level--proficient">Proficient</span>
-              </li>
-            </ul>
+
+            <div class="narrative-block">
+              <div class="narrative-block-header">
+                <span class="narrative-block-icon">⚙</span>
+                <h3 class="narrative-block-title">ENGINEERING STANDARDS</h3>
+              </div>
+              <ul class="philosophy-list">
+                <li class="philosophy-item">
+                  <div class="philosophy-marker"></div>
+                  <div><span class="philosophy-label">Zero-Defect Delivery</span> — Uncompromising commitment to reliability, standardizing on 90%+ test coverage.</div>
+                </li>
+                <li class="philosophy-item">
+                  <div class="philosophy-marker"></div>
+                  <div><span class="philosophy-label">Hardware-Aware Architecture</span> — Designing software infrastructure intrinsically tied to physical system constraints and capabilities.</div>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <!-- Category 2: Frameworks & Testing -->
-          <div class="skill-category-card animate-on-scroll">
-            <div class="skill-category-header">
-              <span class="skill-category-icon">◈</span>
-              <h3 class="skill-category-title">Frameworks</h3>
+          <!-- RIGHT: Radar Chart -->
+          <div class="skills-chart-wrapper animate-on-scroll" style="transition-delay: 0.2s;">
+            <div class="radar-chart-container">
+              <canvas id="radar-chart"></canvas>
+              <div id="radar-tooltip" class="radar-tooltip"></div>
             </div>
-            <ul class="skill-list">
-              <li class="skill-item">
-                <span class="skill-name">Google Test (GTest)</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">ROS / Gazebo</span>
-                <span class="skill-level skill-level--proficient">Proficient</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Cucumber / Gherkin</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Spring Boot</span>
-                <span class="skill-level skill-level--learning">Learning</span>
-              </li>
-            </ul>
+            
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-swatch legend-swatch--fill"></div>
+                <span>Proficiency Level</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-swatch legend-swatch--grid"></div>
+                <span>0-100 Scale</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Category 3: Tools & Infrastructure -->
-          <div class="skill-category-card animate-on-scroll">
-            <div class="skill-category-header">
-              <span class="skill-category-icon">⚙</span>
-              <h3 class="skill-category-title">Infrastructure</h3>
-            </div>
-            <ul class="skill-list">
-              <li class="skill-item">
-                <span class="skill-name">Git / GitHub</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Jira / Confluence</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">SonarQube</span>
-                <span class="skill-level skill-level--proficient">Proficient</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">Docker / CI/CD</span>
-                <span class="skill-level skill-level--learning">Learning</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Category 4: Mechatronics & Hardware -->
-          <div class="skill-category-card skill-category-card--accent animate-on-scroll">
-            <div class="skill-category-header">
-              <span class="skill-category-icon">⬡</span>
-              <h3 class="skill-category-title">Mechatronics</h3>
-            </div>
-            <ul class="skill-list">
-              <li class="skill-item">
-                <span class="skill-name">System Design</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">HMI Development</span>
-                <span class="skill-level skill-level--expert">Expert</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">SLAM / Navigation</span>
-                <span class="skill-level skill-level--proficient">Proficient</span>
-              </li>
-              <li class="skill-item">
-                <span class="skill-name">3D Prototyping</span>
-                <span class="skill-level skill-level--proficient">Proficient</span>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -921,6 +873,7 @@
   <script src="assets/js/contact.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/radar-chart.js"></script>
 
   <script>
     (function() {
