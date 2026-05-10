@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anish Wagh — Senior Software Engineer</title>
-  <meta name="description" content="Anish Wagh is a Senior Software Engineer building high-performance systems for startups, enterprises, and anyone who needs software that doesn't break. Available for full-time and high-ticket freelance engagements.">
-  <meta name="keywords" content="Senior Software Engineer, Anish Wagh, Full Stack Developer, Freelance Engineer, Software Consultant">
+  <meta name="description"
+    content="Anish Wagh is a Senior Software Engineer building high-performance systems for startups, enterprises, and anyone who needs software that doesn't break. Available for full-time and high-ticket freelance engagements.">
+  <meta name="keywords"
+    content="Senior Software Engineer, Anish Wagh, Full Stack Developer, Freelance Engineer, Software Consultant">
   <link rel="canonical" href="https://anishwagh.github.io/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Anish Wagh — Senior Software Engineer">
-  <meta property="og:description" content="Building systems that scale, interfaces that perform, and software that earns its keep.">
+  <meta property="og:description"
+    content="Building systems that scale, interfaces that perform, and software that earns its keep.">
   <meta property="og:image" content="assets/images/og-image.jpg">
   <meta property="og:url" content="https://anishwagh.github.io/">
   <meta property="og:type" content="website">
@@ -24,7 +28,9 @@
   <!-- Fonts: preload display font for LCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
 
   <!-- CSS: single entry point -->
   <link rel="stylesheet" href="assets/css/main.css">
@@ -124,8 +130,8 @@
       border-radius: 50%;
       background: var(--color-text-ghost, #3a3a2e);
       border: 2px solid var(--border, #252518);
-      transition: background 0.4s ease, border-color 0.4s ease, 
-                  box-shadow 0.4s ease;
+      transition: background 0.4s ease, border-color 0.4s ease,
+        box-shadow 0.4s ease;
     }
 
     .timeline-entry.tl-visible .timeline-dot {
@@ -169,7 +175,7 @@
     .timeline-bullets li {
       font-family: 'Space Mono', monospace;
       font-size: 12px;
-      color: var(--color-text-secondary, #9a9a8a);
+      color: #ffffff;
       line-height: 1.75;
       padding-left: 16px;
       position: relative;
@@ -183,7 +189,7 @@
     }
 
     .timeline-bullets .hl {
-      color: var(--color-text-primary, #e8e8e0);
+      color: #ffffff;
       font-weight: 700;
     }
 
@@ -230,12 +236,12 @@
       overflow: hidden;
       background: #1a1a12;
       border: 2px solid var(--border, #252518);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
       cursor: pointer;
       transform: rotate(0deg) translate(0px, 0px);
       transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  box-shadow 0.3s ease,
-                  border-color 0.3s ease;
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
     }
 
     .img-tile img {
@@ -251,14 +257,26 @@
     .img-tile:hover {
       border-color: #00d4d4;
       box-shadow: 0 16px 48px rgba(0, 212, 212, 0.2);
-      z-index: 100 !important; /* Bring to front on hover */
+      z-index: 100 !important;
+      /* Bring to front on hover */
     }
 
     /* 4-Tile Fan Positions (Applied by JS via style attribute, but hover states handled here) */
-    .image-tiles-wrapper.is-fanned #tile-1:hover { transform: rotate(-6deg) translate(-305px, 15px) scale(1.05) !important; }
-    .image-tiles-wrapper.is-fanned #tile-2:hover { transform: rotate(4deg) translate(-105px, -10px) scale(1.05) !important; }
-    .image-tiles-wrapper.is-fanned #tile-3:hover { transform: rotate(-4deg) translate(105px, -5px) scale(1.05) !important; }
-    .image-tiles-wrapper.is-fanned #tile-4:hover { transform: rotate(6deg) translate(305px, 10px) scale(1.05) !important; }
+    .image-tiles-wrapper.is-fanned #tile-1:hover {
+      transform: rotate(-6deg) translate(-305px, 15px) scale(1.05) !important;
+    }
+
+    .image-tiles-wrapper.is-fanned #tile-2:hover {
+      transform: rotate(4deg) translate(-105px, -10px) scale(1.05) !important;
+    }
+
+    .image-tiles-wrapper.is-fanned #tile-3:hover {
+      transform: rotate(-4deg) translate(105px, -5px) scale(1.05) !important;
+    }
+
+    .image-tiles-wrapper.is-fanned #tile-4:hover {
+      transform: rotate(6deg) translate(305px, 10px) scale(1.05) !important;
+    }
 
     .tile-caption {
       position: absolute;
@@ -271,88 +289,110 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #00d4d4;
-      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
       padding: 20px 8px 8px;
       pointer-events: none;
     }
 
     /* Mobile */
     @media (max-width: 640px) {
-      .image-tiles-wrapper { width: 160px; height: 160px; }
-      .img-tile { width: 155px; height: 155px; }
-      .timeline-track { left: 0; }
-      .timeline-left { width: 0; padding: 0; overflow: hidden; }
-      .timeline-right { padding-left: 20px; }
-      .timeline-entry { padding: 32px 0; }
+      .image-tiles-wrapper {
+        width: 160px;
+        height: 160px;
+      }
+
+      .img-tile {
+        width: 155px;
+        height: 155px;
+      }
+
+      .timeline-track {
+        left: 0;
+      }
+
+      .timeline-left {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .timeline-right {
+        padding-left: 20px;
+      }
+
+      .timeline-entry {
+        padding: 32px 0;
+      }
     }
-/* ── EXPLORE MORE ──────────────────────────── */
-.explore-more-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 56px;
-}
 
-.explore-more-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 36px;
-  border: 1px solid #8fa822;
-  color: #8fa822;
-  font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 2px;
-  position: relative;
-  overflow: hidden;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
+    /* ── EXPLORE MORE ──────────────────────────── */
+    .explore-more-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+    }
 
-.explore-more-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #8fa822;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
-}
+    .explore-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 36px;
+      border: 1px solid #8fa822;
+      color: #8fa822;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
 
-.explore-more-btn:hover::before {
-  transform: scaleX(1);
-}
+    .explore-more-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #8fa822;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
 
-.explore-more-btn:hover {
-  color: #0a0a08;
-  border-color: #8fa822;
-}
+    .explore-more-btn:hover::before {
+      transform: scaleX(1);
+    }
 
-.explore-more-label,
-.explore-more-arrow {
-  position: relative;
-  z-index: 1;
-}
+    .explore-more-btn:hover {
+      color: #0a0a08;
+      border-color: #8fa822;
+    }
 
-.explore-more-arrow {
-  transition: transform 0.3s ease;
-}
+    .explore-more-label,
+    .explore-more-arrow {
+      position: relative;
+      z-index: 1;
+    }
 
-.explore-more-btn:hover .explore-more-arrow {
-  transform: translateX(6px);
-}
+    .explore-more-arrow {
+      transition: transform 0.3s ease;
+    }
 
-.explore-more-sub {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: #4a4a3a;
-  letter-spacing: 0.08em;
-  margin: 0;
-}
+    .explore-more-btn:hover .explore-more-arrow {
+      transform: translateX(6px);
+    }
+
+    .explore-more-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #4a4a3a;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
   </style>
 
   <!-- GSAP: async, non-render-blocking -->
@@ -360,8 +400,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js" defer></script>
 </head>
+
 <body>
-  
+
   <div class="cursor"></div>
 
   <header class="site-nav" id="site-nav">
@@ -374,12 +415,12 @@
 
       <!-- Desktop links -->
       <ul class="nav-links" role="list">
-        <li><a href="#about"      class="nav-link">About</a></li>
-        <li><a href="#projects"   class="nav-link">Projects</a></li>
-        <li><a href="#skills"     class="nav-link">Skills</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#contact"    class="nav-link">Contact</a></li>
-        <li><a href="blog.html"   class="nav-link nav-link--blog">Blog</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="blog.html" class="nav-link nav-link--blog">Blog</a></li>
       </ul>
 
       <!-- Mobile menu toggle (CSS-only) -->
@@ -391,12 +432,12 @@
       <!-- Mobile menu -->
       <div class="nav-mobile">
         <ul class="nav-mobile-links" role="list">
-          <li><a href="#about"      class="nav-link">About</a></li>
-          <li><a href="#projects"   class="nav-link">Projects</a></li>
-          <li><a href="#skills"     class="nav-link">Skills</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#contact"    class="nav-link">Contact</a></li>
-          <li><a href="blog.html"   class="nav-link">Blog</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
         </ul>
       </div>
     </nav>
@@ -437,7 +478,8 @@
           <!-- CTAs: explore portfolio + direct PDF download -->
           <div class="hero-cta">
             <a href="#projects" class="btn-primary" id="hero-cta-explore">Explore My Work</a>
-            <a href="/assets/Anish_Wagh_CV.pdf" download="Anish_Wagh_CV.pdf" class="btn-ghost" id="hero-cta-cv">Download CV</a>
+            <a href="/assets/Anish_Wagh_CV.pdf" download="Anish_Wagh_CV.pdf" class="btn-ghost" id="hero-cta-cv">Download
+              CV</a>
           </div>
         </div>
 
@@ -445,10 +487,8 @@
         <div class="hero-visual">
           <div class="hero-photo-frame">
             <div class="hero-photo-container">
-              <img src="assets/images/hero-photo.png"
-                   alt="Anish Wagh — Senior Software Engineer"
-                   class="hero-photo"
-                   onerror="this.src='assets/images/projects/placeholder.jpg'">
+              <img src="assets/images/hero-photo.png" alt="Anish Wagh — Senior Software Engineer" class="hero-photo"
+                onerror="this.src='assets/images/projects/placeholder.jpg'">
               <div class="photo-glare"></div>
             </div>
           </div>
@@ -487,9 +527,24 @@
                 <!-- CHANGE 2: Keyword highlights in terminal text -->
                 <div class="terminal-body">
                   <div class="terminal-loader">Last login: Wed Mar 04 08:00:00 on ttys001</div>
-                  <p class="typing-text">I'm based in <span class="hl">Pune, India</span> — an engineer with a <span class="hl">B.Tech. in Mechatronics and Automation Engineering</span> from MIT ADT University. My foundation is built on the complex interplay between <span class="hl">hardware, software, and user experience</span>, shaped through early work on <span class="hl">autonomous drones (UAV)</span>, <span class="hl">cleaning robots (UGV)</span>, <span class="hl">ROS</span> and Robotics.</p>
-                  <p class="typing-text">At <span class="hl">Whirlpool</span>, I specialize in building <span class="hl">production-grade software</span> for next-generation connected appliances — from intuitive <span class="hl">Android-based HMIs</span> to scalable <span class="hl">Business Logic Layers</span>, with hands-on ownership of <span class="hl">tech stack evaluation and architecture decisions</span>. My mechatronics background keeps me close to the hardware: I've designed <span class="hl">bench test setups</span> and worked directly with <span class="hl">Speedgoat and ETAS NI systems</span> to validate software behavior against real hardware before it ever reaches production.</p>
-                  <p class="typing-text">My goals center on architecting <span class="hl">unbreakable, highly scalable systems</span> while growing into senior leadership roles. I bring a keen interest in <span class="hl">AI</span> to everything I do. I'm driven by <span class="hl">proactive problem-solving</span>, de-risking critical paths, accelerating velocity, <span class="hl">mentor engineering teams</span> and deliver seamless systems that move fast and never break.</p>
+                  <p class="typing-text">I'm based in <span class="hl">Pune, India</span> — an engineer with a <span
+                      class="hl">B.Tech. in Mechatronics and Automation Engineering</span> from MIT ADT University. My
+                    foundation is built on the complex interplay between <span class="hl">hardware, software, and user
+                      experience</span>, shaped through early work on <span class="hl">autonomous drones (UAV)</span>,
+                    <span class="hl">cleaning robots (UGV)</span>, <span class="hl">ROS</span> and Robotics.</p>
+                  <p class="typing-text">At <span class="hl">Whirlpool</span>, I specialize in building <span
+                      class="hl">production-grade software</span> for next-generation connected appliances — from
+                    intuitive <span class="hl">Android-based HMIs</span> to scalable <span class="hl">Business Logic
+                      Layers</span>, with hands-on ownership of <span class="hl">tech stack evaluation and architecture
+                      decisions</span>. My mechatronics background keeps me close to the hardware: I've designed <span
+                      class="hl">bench test setups</span> and worked directly with <span class="hl">Speedgoat and ETAS
+                      NI systems</span> to validate software behavior against real hardware before it ever reaches
+                    production.</p>
+                  <p class="typing-text">My goals center on architecting <span class="hl">unbreakable, highly scalable
+                      systems</span> while growing into senior leadership roles. I bring a keen interest in <span
+                      class="hl">AI</span> to everything I do. I'm driven by <span class="hl">proactive
+                      problem-solving</span>, de-risking critical paths, accelerating velocity, <span class="hl">mentor
+                      engineering teams</span> and deliver seamless systems that move fast and never break.</p>
                 </div>
               </div>
             </div>
@@ -525,9 +580,8 @@
           <!-- Card 1: Walking Robot -->
           <article class="project-card portrait-card animate-on-scroll" data-tilt>
             <div class="card-image-wrapper">
-              <img src="assets/images/projects/underactuated-walking-robot.png" 
-                   alt="Underactuated Walking Robot" 
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <img src="assets/images/projects/underactuated-walking-robot.png" alt="Underactuated Walking Robot"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="image-fallback" style="display:none;">[ NO IMAGE ]</div>
               <div class="image-overlay"></div>
             </div>
@@ -539,9 +593,11 @@
                 <span class="tag">EMBEDDED C</span>
               </div>
               <h3 class="card-title">Underactuated Walking Robot</h3>
-              <p class="card-description">Designed and built an underactuated walking robot using passive dynamic principles, custom 3D printed parts, and embedded C for gait control.</p>
+              <p class="card-description">Designed and built an underactuated walking robot using passive dynamic
+                principles, custom 3D printed parts, and embedded C for gait control.</p>
               <div class="card-actions">
-                <a href="https://drive.google.com/drive/folders/1GZqXJfBOmhBPY07gLT5k3iAwEM_2hBuf?usp=sharing" target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
+                <a href="https://drive.google.com/drive/folders/1GZqXJfBOmhBPY07gLT5k3iAwEM_2hBuf?usp=sharing"
+                  target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
                 <a href="project-walking-robot.html" class="btn-explore" data-cursor>EXPLORE PROJECT →</a>
               </div>
             </div>
@@ -551,9 +607,8 @@
           <!-- Card 2: Robotic Arm -->
           <article class="project-card portrait-card animate-on-scroll" data-tilt>
             <div class="card-image-wrapper">
-              <img src="assets/images/projects/robotic-arm-simulation.png" 
-                   alt="6 D.O.F Robotic Arm Simulation" 
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <img src="assets/images/projects/robotic-arm-simulation.png" alt="6 D.O.F Robotic Arm Simulation"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="image-fallback" style="display:none;">[ NO IMAGE ]</div>
               <div class="image-overlay"></div>
             </div>
@@ -565,9 +620,11 @@
                 <span class="tag">KINEMATICS</span>
               </div>
               <h3 class="card-title">6 D.O.F Robotic Arm Simulation</h3>
-              <p class="card-description">Simulated a Franka's Panda articulated robotic arm for pick-and-place operations using ROS, GAZEBO, and MoveIt motion planning framework.</p>
+              <p class="card-description">Simulated a Franka's Panda articulated robotic arm for pick-and-place
+                operations using ROS, GAZEBO, and MoveIt motion planning framework.</p>
               <div class="card-actions">
-                <a href="https://drive.google.com/drive/folders/1muGfu-YIGMGF6OhXZot2rcTDMWnEJQaf?usp=sharing" target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
+                <a href="https://drive.google.com/drive/folders/1muGfu-YIGMGF6OhXZot2rcTDMWnEJQaf?usp=sharing"
+                  target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
                 <a href="project-robotic-arm.html" class="btn-explore" data-cursor>EXPLORE PROJECT →</a>
               </div>
             </div>
@@ -577,9 +634,8 @@
           <!-- Card 3: Autonomous Drone -->
           <article class="project-card portrait-card animate-on-scroll" data-tilt>
             <div class="card-image-wrapper">
-              <img src="assets/images/projects/drone.jpeg" 
-                   alt="Autonomous Drone (Level 4)" 
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <img src="assets/images/projects/drone.jpeg" alt="Autonomous Drone (Level 4)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="image-fallback" style="display:none;">[ NO IMAGE ]</div>
               <div class="image-overlay"></div>
             </div>
@@ -591,9 +647,11 @@
                 <span class="tag">MISSION PLANNING</span>
               </div>
               <h3 class="card-title">Autonomous Drone (Level 4)</h3>
-              <p class="card-description">Engineered an autonomous drone with level 4 autonomy, implementing autopilot software on a Pixhawk flight controller for mission planning.</p>
+              <p class="card-description">Engineered an autonomous drone with level 4 autonomy, implementing autopilot
+                software on a Pixhawk flight controller for mission planning.</p>
               <div class="card-actions">
-                <a href="https://drive.google.com/drive/folders/1TU1MUxs9fD0HM1WyBOQlgMvs37i7uxwo?usp=sharing" target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
+                <a href="https://drive.google.com/drive/folders/1TU1MUxs9fD0HM1WyBOQlgMvs37i7uxwo?usp=sharing"
+                  target="_blank" rel="noopener" class="btn-resources" data-cursor>RESOURCES ↗</a>
                 <a href="project-drone.html" class="btn-explore" data-cursor>EXPLORE PROJECT →</a>
               </div>
             </div>
@@ -621,7 +679,9 @@
           <!-- LEFT: Narrative -->
           <div class="skills-narrative animate-on-scroll">
             <p class="narrative-intro">
-              I engineer the critical intelligence where complex software meets physical hardware. My expertise lies in architecting robust, production-grade systems—from embedded firmware to autonomous robotics and connected ecosystems.
+              I engineer the critical intelligence where complex software meets physical hardware. My expertise lies in
+              architecting robust, production-grade systems—from embedded firmware to autonomous robotics and connected
+              ecosystems.
             </p>
 
             <div class="narrative-block">
@@ -645,11 +705,13 @@
               <ul class="philosophy-list">
                 <li class="philosophy-item">
                   <div class="philosophy-marker"></div>
-                  <div><span class="philosophy-label">Zero-Defect Delivery</span> — Uncompromising commitment to reliability, standardizing on 90%+ test coverage.</div>
+                  <div><span class="philosophy-label">Zero-Defect Delivery</span> — Uncompromising commitment to
+                    reliability, standardizing on 90%+ test coverage.</div>
                 </li>
                 <li class="philosophy-item">
                   <div class="philosophy-marker"></div>
-                  <div><span class="philosophy-label">Hardware-Aware Architecture</span> — Designing software infrastructure intrinsically tied to physical system constraints and capabilities.</div>
+                  <div><span class="philosophy-label">Hardware-Aware Architecture</span> — Designing software
+                    infrastructure intrinsically tied to physical system constraints and capabilities.</div>
                 </li>
               </ul>
             </div>
@@ -661,7 +723,7 @@
               <canvas id="radar-chart"></canvas>
               <div id="radar-tooltip" class="radar-tooltip"></div>
             </div>
-            
+
             <div class="chart-legend">
               <div class="legend-item">
                 <div class="legend-swatch legend-swatch--fill"></div>
@@ -698,18 +760,36 @@
                 <div class="timeline-dot"></div>
               </div>
               <div class="timeline-right">
-                <h3 class="timeline-company">Whirlpool Corporation</h3>
-                <p class="timeline-role">Senior Software Engineer</p>
+                <h3 class="timeline-company">Senior Software Engineer</h3>
+                <p class="timeline-role">Whirlpool Corporation</p>
                 <ul class="timeline-bullets">
-                  <li>Achieved <span class="hl">90%+ function coverage</span> for the Cooking BLL through 76+ unit tests using Google Test and FFF.</li>
-                  <li>Accelerated onboarding by creating detailed <span class="hl">UML diagrams and technical documentation</span> for ZCore components.</li>
-                  <li>Ensured <span class="hl">zero production disruption</span> by resolving 8+ critical defects via end-to-end BLL integration before delivery.</li>
+                  <li>Led the Tech Stack Evaluation - a strategic architectural transition - for cooking appliance
+                    category from legacy architecture to a new<span class="hl"> Zephyr OS based architecture</span>,
+                    <span class="hl">standardizing development</span> across the engineering division.</li>
+                  <li>Designed robust services, facade patterns and adapters that enabled appliances to operate
+                    seamlessly on both legacy and next-generation architectures simultaneously, ensuring a <span
+                      class="hl">zero-downtime technological transition</span>.</li>
+                  <li>Established the <span class="hl">foundational SDK and core business logic layer</span> that future
+                    product lines inherit, significantly reducing onboarding friction for downstream teams and <span
+                      class="hl">accelerating time-to-market</span>.</li>
+                  <li>Co-founded the <span class="hl">Whirlpool Agentic Software Development (WASD)</span> program—a
+                    leadership-backed strategic initiative to modernize software delivery. Leveraged advanced AI in
+                    daily workflows for code generation and documentation, creating a <span class="hl">competitive
+                      advantage</span> that elevated team velocity and code quality.</li>
+                  <li>Spearheaded the <span class="hl">Virtual Product Development</span> initiative by leveraging &
+                    enhancing in-house testing frameworks for autonomous validation on <span class="hl">ETAS NI
+                      Hardware-in-the-Loop (HIL) systems</span>. Establishing a scalable virtual testing infrastructure
+                    that <span class="hl">eliminated physical prototype dependencies</span> and accelerated system level
+                    validation.</li>
                 </ul>
                 <div class="timeline-tags">
                   <span class="tag">C++</span>
+                  <span class="tag">Google Test Framework</span>
                   <span class="tag">Zephyr OS</span>
-                  <span class="tag">Google Test</span>
-                  <span class="tag">UML</span>
+                  <span class="tag">System Architecture</span>
+                  <span class="tag">Agentic Workflows</span>
+                  <span class="tag">Virtual Product Development</span>
+                  <span class="tag">Hardware-in-the-Loop Testing</span>
                 </div>
               </div>
             </div>
@@ -720,18 +800,34 @@
                 <div class="timeline-dot"></div>
               </div>
               <div class="timeline-right">
-                <h3 class="timeline-company">Whirlpool Corporation</h3>
-                <p class="timeline-role">Specialist Software Engineer</p>
+                <h3 class="timeline-company">Specialist Software Engineer</h3>
+                <p class="timeline-role">Whirlpool Corporation</p>
                 <ul class="timeline-bullets">
-                  <li>Achieved <span class="hl">30% improvement in testing throughput</span> by building dedicated bench setups for KitchenAid Wall Ovens.</li>
-                  <li>Reached <span class="hl">92% pass rate across 600+ test cases</span> through UI automation framework enhancement.</li>
-                  <li>Reduced recipe initiation steps by <span class="hl">20% via "Menu First Flow"</span> implementation for Wave 2 release.</li>
+                  <li>Drove Android HMI application development for the flagship KitchenAid Wall Oven line across three
+                    distinct variants, delivering a premium product experience recognized with the prestigious <span
+                      class="hl"><a href="https://kbis.com/show/best-of-kbis/" target="_blank"
+                        style="color: #00d4d4; text-decoration: underline;">🏆 Best in Show Award at KBIS 2026
+                        🔗</a></span> - <span class="hl"><a href="https://whirlpoolpro.com/kbis2026/" target="_blank"
+                        style="color: #00d4d4; text-decoration: underline;">Visit our booth 🔗</a></span>.</li>
+                  <li>Championed <span class="hl">end-to-end system robustness</span> and <span class="hl">flawless
+                      hardware-software integration</span>, orchestrating rigorous testing between the HMI and appliance
+                    control units to ensure uncompromising reliability of the system.</li>
+                  <li>Maintained critical sprint velocity during physical hardware shortages by engineering and
+                    deploying a <span class="hl">custom Single Oven Bench Setup</span>, unblocking software teams and
+                    enabling continuous integration.</li>
+                  <li>Demonstrated a relentless <span class="hl">bias for action</span> by proactively logging,
+                    triaging, and resolving critical defects and integration blockers, taking <span class="hl">full
+                      accountability</span> for shipping quality software on schedule.</li>
                 </ul>
                 <div class="timeline-tags">
-                  <span class="tag">Android</span>
                   <span class="tag">Kotlin</span>
                   <span class="tag">Java</span>
                   <span class="tag">Cucumber</span>
+                  <span class="tag">Android Development</span>
+                  <span class="tag">System Integration</span>
+                  <span class="tag">Remote Command & Control</span>
+                  <span class="tag">Hardware Testing</span>
+                  <span class="tag">Product Delivery</span>
                 </div>
               </div>
             </div>
@@ -742,18 +838,26 @@
                 <div class="timeline-dot"></div>
               </div>
               <div class="timeline-right">
-                <h3 class="timeline-company">Whirlpool Corporation</h3>
-                <p class="timeline-role">Software Engineer Intern</p>
+                <h3 class="timeline-company">Software Engineering Intern</h3>
+                <p class="timeline-role">Whirlpool Corporation</p>
                 <ul class="timeline-bullets">
-                  <li>Built a <span class="hl">CSV-driven automated test execution system</span> for Appliance HMI to Control Unit communication.</li>
-                  <li>Designed a <span class="hl">remote-accessible Raspberry Pi bench</span> with real-time camera feed, eliminating on-site dependency.</li>
-                  <li>Automated integration testing for connected appliances using <span class="hl">C# and .NET on Raspberry Pi</span> hardware.</li>
+                  <li>Engineered a <span class="hl">scalable, in-house integration test automation framework</span> that
+                    standardized end-to-end validation across the global laundry appliance portfolio.</li>
+                  <li>Architected and deployed <span class="hl">IoT-enabled remote testing benches</span>, dissolving
+                    geographical barriers and <span class="hl">accelerating continuous integration cycles</span> for
+                    distributed engineering teams.</li>
+                  <li>Assumed initiative in <span class="hl">organizational enablement</span> by upskilling over 30
+                    engineers through comprehensive training programs, driving widespread adoption of the newly
+                    established automated testing framework.</li>
                 </ul>
                 <div class="timeline-tags">
+
                   <span class="tag">C#</span>
                   <span class="tag">.NET</span>
                   <span class="tag">Raspberry Pi</span>
-                  <span class="tag">Automation</span>
+                  <span class="tag">Test Automation</span>
+                  <span class="tag">IoT</span>
+                  <span class="tag">Infrastructure</span>
                 </div>
               </div>
             </div>
@@ -768,7 +872,7 @@
         <!-- Change 1: Headings always visible -->
         <span class="section-label text-label">Visual Diary</span>
         <h2 class="section-title text-h2">FIELD WORK</h2>
-        
+
         <div class="image-tiles-scene" id="image-tiles-scene">
           <div class="image-tiles-wrapper" id="image-tiles-wrapper">
 
@@ -811,14 +915,14 @@
               <span class="badge-text">AVAILABLE FOR WORK</span>
             </div>
 
-            <h3 class="contact-tagline scramble-text" data-text="Let's build something\nexceptional.">
-              Let's build something<br>exceptional.
+            <h3 class="contact-tagline scramble-text" data-text="Let's build something exceptional.">
+              Let's build something exceptional.
             </h3>
 
             <div class="contact-stats">
               <div class="stat-row">
                 <span class="stat-label">RESPONSE TIME</span>
-                <span class="stat-value">< 24 HOURS</span>
+                <span class="stat-value">WITHIN 24 HOURS</span>
               </div>
               <div class="stat-row">
                 <span class="stat-label">TIMEZONE</span>
@@ -831,10 +935,36 @@
             </div>
 
             <div class="social-grid">
-              <a href="https://github.com/AnishWagh" target="_blank" rel="noopener" class="social-box">GH_ GITHUB</a>
-              <a href="https://linkedin.com/in/anishwagh" target="_blank" rel="noopener" class="social-box">LI_ LINKEDIN</a>
-              <a href="https://discordapp.com/users/700930455398252634" target="_blank" rel="noopener" class="social-box">DC_ DISCORD</a>
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anish.wagh2002@gmail.com&su=Inquiry%20from%20Portfolio&body=Hi%20Anish,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding..." target="_blank" rel="noopener" class="social-box">EM_ EMAIL</a>
+              <a href="https://github.com/AnishWagh" target="_blank" rel="noopener" class="social-box">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                <span class="social-label">GitHub</span>
+              </a>
+              <a href="https://linkedin.com/in/anishwagh" target="_blank" rel="noopener" class="social-box">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                <span class="social-label">LinkedIn</span>
+              </a>
+              <a href="https://discordapp.com/users/700930455398252634" target="_blank" rel="noopener"
+                class="social-box">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                  <path
+                    d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a67.55,67.55,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.1,46,96,53,91,65.69,84.69,65.69Z" />
+                </svg>
+                <span class="social-label">Discord</span>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anish.wagh2002@gmail.com&su=Inquiry%20from%20Portfolio&body=Hi%20Anish,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding..."
+                target="_blank" rel="noopener" class="social-box">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                <span class="social-label">Email</span>
+              </a>
             </div>
           </div>
 
@@ -860,9 +990,11 @@
     </section>
   </main>
 
-  <footer style="width: 100%; display: flex; justify-content: center; align-items: center; padding: 40px 0; border-top: 1px solid var(--border, #252518);">
-    <p style="font-family: 'Space Mono', monospace; color: #9a9a8a; font-size: 0.75rem; letter-spacing: 2px; text-align: center; margin: 0;">
-      [ SYSTEM ONLINE ] — ANISH WAGH · 2025
+  <footer
+    style="width: 100%; display: flex; justify-content: center; align-items: center; padding: 40px 0; border-top: 1px solid var(--border, #252518);">
+    <p
+      style="font-family: 'Space Mono', monospace; color: #9a9a8a; font-size: 0.75rem; letter-spacing: 2px; text-align: center; margin: 0;">
+      [ SYSTEM ONLINE ] — ANISH WAGH · 2026
     </p>
   </footer>
 
@@ -876,7 +1008,7 @@
   <script src="assets/js/radar-chart.js"></script>
 
   <script>
-    (function() {
+    (function () {
       // ── TIMELINE SCROLL ANIMATION ──────────────────
       function initTimeline() {
         var container = document.getElementById('experience-timeline');
@@ -901,7 +1033,7 @@
           }
 
           // Reveal each entry when it's 80% into the viewport
-          entries.forEach(function(entry) {
+          entries.forEach(function (entry) {
             var eRect = entry.getBoundingClientRect();
             if (eRect.top < vh * 0.85) {
               entry.classList.add('tl-visible');
@@ -916,7 +1048,7 @@
       // ── IMAGE TILES FAN ANIMATION (4-TILE SUPPORT) ──────────────────
       function initImageTiles() {
         var wrapper = document.getElementById('image-tiles-wrapper');
-        var scene   = document.getElementById('image-tiles-scene');
+        var scene = document.getElementById('image-tiles-scene');
         var t1 = document.getElementById('tile-1');
         var t2 = document.getElementById('tile-2');
         var t3 = document.getElementById('tile-3');
@@ -929,9 +1061,9 @@
 
         var fanConfig = {
           t1: { rotate: -6, x: isMobile ? -140 : -305, y: 15 },
-          t2: { rotate:  4, x: isMobile ? -50  : -105, y: -10 },
-          t3: { rotate: -4, x: isMobile ?  50  :  105, y: -5  },
-          t4: { rotate:  6, x: isMobile ?  140 :  305, y: 10  }
+          t2: { rotate: 4, x: isMobile ? -50 : -105, y: -10 },
+          t3: { rotate: -4, x: isMobile ? 50 : 105, y: -5 },
+          t4: { rotate: 6, x: isMobile ? 140 : 305, y: 10 }
         };
 
         function applyTransform(el, rotate, x, y) {
@@ -942,21 +1074,21 @@
           if (fanned) return;
           fanned = true;
           wrapper.classList.add('is-fanned');
-          setTimeout(function() { applyTransform(t1, fanConfig.t1.rotate, fanConfig.t1.x, fanConfig.t1.y); }, 0);
-          setTimeout(function() { applyTransform(t2, fanConfig.t2.rotate, fanConfig.t2.x, fanConfig.t2.y); }, 80);
-          setTimeout(function() { applyTransform(t3, fanConfig.t3.rotate, fanConfig.t3.x, fanConfig.t3.y); }, 160);
-          setTimeout(function() { applyTransform(t4, fanConfig.t4.rotate, fanConfig.t4.x, fanConfig.t4.y); }, 240);
+          setTimeout(function () { applyTransform(t1, fanConfig.t1.rotate, fanConfig.t1.x, fanConfig.t1.y); }, 0);
+          setTimeout(function () { applyTransform(t2, fanConfig.t2.rotate, fanConfig.t2.x, fanConfig.t2.y); }, 80);
+          setTimeout(function () { applyTransform(t3, fanConfig.t3.rotate, fanConfig.t3.x, fanConfig.t3.y); }, 160);
+          setTimeout(function () { applyTransform(t4, fanConfig.t4.rotate, fanConfig.t4.x, fanConfig.t4.y); }, 240);
         }
 
         function fanIn() {
           if (!fanned) return;
           fanned = false;
           wrapper.classList.remove('is-fanned');
-          [t1, t2, t3, t4].forEach(function(t) { applyTransform(t, 0, 0, 0); });
+          [t1, t2, t3, t4].forEach(function (t) { applyTransform(t, 0, 0, 0); });
         }
 
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
             if (entry.isIntersecting) fanOut();
             else fanIn();
           });
@@ -964,17 +1096,17 @@
 
         observer.observe(scene);
 
-        window.addEventListener('resize', function() {
+        window.addEventListener('resize', function () {
           isMobile = window.innerWidth <= 640;
           fanConfig.t1.x = isMobile ? -140 : -305;
-          fanConfig.t2.x = isMobile ? -50  : -105;
-          fanConfig.t3.x = isMobile ?  50  :  105;
-          fanConfig.t4.x = isMobile ?  140 :  305;
+          fanConfig.t2.x = isMobile ? -50 : -105;
+          fanConfig.t3.x = isMobile ? 50 : 105;
+          fanConfig.t4.x = isMobile ? 140 : 305;
         });
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
           initTimeline();
           initImageTiles();
         });
@@ -985,4 +1117,5 @@
     })();
   </script>
 </body>
+
 </html>
